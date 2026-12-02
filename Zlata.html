@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4f5">
+<title>Для Златы ✦</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#493c48;--muted:#8d7888;--pink:#c9b8df;--rose:#a58dbd;--cream:#fff8f4;--line:#f1dce1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:Manrope, sans-serif;background:linear-gradient(180deg,#faf8ff 0%,#fffafd 48%,#fffaf6 100%);overflow-x:hidden}
+button,input,select{font:inherit}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;color:var(--muted);font-size:13px}.logo{font-family:Comfortaa;font-weight:700;color:var(--rose);font-size:18px}
+.hero{min-height:690px;display:grid;place-items:center;text-align:center;position:relative;padding:70px 0 90px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--rose);font-weight:800}
+h1,h2,h3{font-family:Comfortaa,sans-serif}h1{font-size:clamp(42px,8vw,82px);line-height:1.12;margin:22px 0 18px;letter-spacing:-.06em}h1 span{color:var(--rose)}
+.lead{max-width:570px;margin:0 auto;color:var(--muted);line-height:1.9;font-size:16px}
+.pill{display:inline-flex;margin-top:30px;padding:13px 22px;border:1px solid #f0cbd5;border-radius:99px;background:#fff9fa;color:#a95d76;font-size:13px}
+.scroll{margin-top:62px;color:#b49ba6;font-size:12px;animation:bob 2s infinite}
+.orb{position:absolute;border-radius:50%;filter:blur(1px);opacity:.6;pointer-events:none;animation:float 7s ease-in-out infinite}.o1{width:120px;height:120px;background:#ffe0e7;top:15%;left:7%}.o2{width:76px;height:76px;background:#f8e6d9;right:9%;top:23%;animation-delay:1s}.o3{width:48px;height:48px;background:#f7d8e5;bottom:15%;left:17%;animation-delay:2s}
+section{padding:76px 0}.section-head{text-align:center;margin-bottom:34px}.section-head h2{font-size:clamp(28px,5vw,42px);margin:12px 0}.section-head p{color:var(--muted);line-height:1.8}
+.note{max-width:760px;margin:auto;padding:clamp(25px,5vw,48px);background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 18px 55px #b9788b12;line-height:2;font-size:16px;position:relative}.note:before{content:"✦";position:absolute;right:28px;top:12px;font-size:30px;color:#f0b5c5}
+
+/* Галерея */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.photo{min-height:280px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#fff,#fff0f3);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;transition:.3s;box-shadow:0 12px 30px #b9788b0d}
+.photo:hover{transform:translateY(5px);box-shadow:0 15px 35px #b9788b18}
+.photo img{width:100%;height:100%;object-fit:cover;position:relative;inset:0;z-index:2;}
+.placeholder small{font-size:11px;opacity:.8}
+
+.memory{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:850px;margin:auto}.memory-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;text-align:center}.memory-card .emoji{font-size:27px}.memory-card h3{font-size:18px}.memory-card p{color:var(--muted);font-size:13px;line-height:1.8}
+.reveal{display:block;margin:28px auto 0;border:0;border-radius:99px;background:var(--rose);color:white;padding:15px 24px;cursor:pointer;box-shadow:0 9px 22px #d9789438;transition:.2s}.reveal:hover{transform:translateY(-2px);background:#c96885}.hidden-note{display:none;margin:20px auto 0;max-width:600px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;line-height:1.9;color:#856779}
+
+/* Планировщик и календарь */
+.planner{max-width:760px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:30px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #b9788b12}
+.planner label{display:block;font-size:13px;font-weight:800;margin:20px 0 10px}
+.planner label:first-child{margin-top:0}
+
+.calendar-box{border:1px solid var(--line);border-radius:22px;padding:18px;background:#fffafb}
+.cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cal-title{font-family:Comfortaa,sans-serif;font-weight:700;font-size:16px;color:var(--ink)}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--rose);cursor:pointer;display:grid;place-items:center;transition:.2s;font-weight:700}
+.cal-nav button:hover{background:#fff0f4;border-color:var(--rose)}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.cal-weekdays span.wknd{color:#a64e6c}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-day{aspect-ratio:1;border-radius:12px;border:1px solid transparent;background:transparent;display:grid;place-items:center;font-size:13px;font-weight:600;transition:.2s;padding:0}
+.cal-day.empty{pointer-events:none}
+.cal-day.disabled{color:#cbbcc5;cursor:not-allowed;background:transparent}
+.cal-day.weekend{background:#fff;border-color:var(--line);color:var(--ink);cursor:pointer;box-shadow:0 2px 6px #b9788b0a}
+.cal-day.weekend:hover{border-color:var(--rose);background:#fff0f4;transform:translateY(-1px)}
+.cal-day.weekend.selected{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 6px 14px #a58dbd45}
+.selected-date-info{margin-top:12px;font-size:12px;color:#a64e6c;font-weight:600;min-height:18px}
+
+select{width:100%;padding:15px;border:1px solid var(--line);border-radius:14px;background:#fffafb;color:var(--ink);outline:none}.hint{font-size:12px;color:#a18b98;line-height:1.7;margin-top:10px}.outfit{margin:22px 0 0;padding:19px;border-radius:18px;background:#fff7f4;color:#826b78;line-height:1.8;font-size:13px}.outfit b{color:#a75e77}.send{width:100%;margin-top:22px;border:0;border-radius:16px;background:var(--rose);color:#fff;padding:17px;cursor:pointer;font-weight:800;transition:.2s}.send:hover{background:#c96885;transform:translateY(-2px)}.result{display:none;margin-top:18px;padding:17px;border-radius:16px;background:#f6fff7;color:#55785e;line-height:1.7;font-size:13px}
+footer{text-align:center;padding:40px 0 55px;color:#b49ba6;font-size:12px}footer span{color:var(--rose)}
+.heart{position:fixed;bottom:-30px;z-index:5;pointer-events:none;animation:rise linear forwards;color:#e69ab0}
+@keyframes float{50%{transform:translateY(-22px) translateX(10px)}}@keyframes bob{50%{transform:translateY(7px)}}@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:700px){.hero{min-height:610px;padding:55px 0}.o1{left:-35px}.o2{right:-20px}.gallery{grid-template-columns:1fr 1fr}.photo{min-height:210px}.photo:last-child{grid-column:span 2;min-height:230px}.memory{grid-template-columns:1fr}section{padding:58px 0}.lead{font-size:14px}.note{font-size:14px}.scroll{margin-top:48px}}
+@media(max-width:420px){.gallery{grid-template-columns:1fr 1fr;gap:10px}.photo{min-height:175px}.photo:last-child{min-height:190px}.wrap{width:calc(100% - 26px)}nav{padding:17px 0}.cal-days{gap:4px}.cal-day{font-size:12px;border-radius:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">Для Златы</div><div>Небольшой сюрприз</div></nav>
+</div>
+<header class="hero wrap">
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div>
+<div class="eyebrow">НЕБОЛЬШОЙ СЮРПРИЗ</div>
+<h1>Привет,<br><span>Злата</span>!</h1>
+<p class="lead">Я подготовил для тебя небольшой сюрприз. Здесь собраны тёплые моменты, приятные слова и кое-что ещё в конце.</p>
+<div class="pill">Сделано специально для тебя</div>
+<div class="scroll">ЛИСТАЙ НИЖЕ ↓</div>
+</div>
+</header>
+
+<section>
+<div class="wrap">
+<div class="section-head"><div class="eyebrow">пара слов</div><h2>Немного хорошего</h2><p>Несколько слов и моментов, которыми захотелось поделиться.</p></div>
+<div class="note">Злата, решил немного заморочиться и сделать для тебя отдельную страничку. Тут можно вспомнить забавные моменты и просто сохранить что-то приятное. Надеюсь, тебе понравится эта маленькая идея.</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="section-head"><div class="eyebrow">Фотографии</div><h2>Наши моменты</h2><p>Несколько кадров, которые поднимают настроение.</p></div>
+
+<!-- ===================================================================== -->
+<!-- БЛОК ДЛЯ ВСТАВКИ ФОТОГРАФИЙ В КОДЕ                                    -->
+<!-- Впиши путь к файлу (например: "photo1.jpg") или ссылку в атрибут src  -->
+<!-- ===================================================================== -->
+<div class="gallery">
+
+  <!-- ФОТО №1 -->
+  <div class="photo">
+    <img src="3.jpg" alt="Момент №1" onerror="this.style.display='none'">
+    <div class="placeholder"></div>
+  </div>
+
+  <!-- ФОТО №2 -->
+  <div class="photo">
+    <img src="2.jpg" alt="Момент №2" onerror="this.style.display='none'">
+    <div class="placeholder"></div>
+  </div>
+
+  <!-- ФОТО №3 -->
+  <div class="photo">
+    <img src="1.jpg" alt="Момент №3" onerror="this.style.display='none'">
+    <div class="placeholder"></div>
+  </div>
+
+</div>
+<!-- ===================================================================== -->
+
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="section-head"><div class="eyebrow">Небольшой бонус</div><h2>Приятные вещи</h2></div>
+<div class="memory">
+<div class="memory-card"><div class="emoji">☀️</div><h3>Хорошее настроение</h3><p>Иногда даже обычный разговор может заметно улучшить день.</p></div>
+<div class="memory-card"><div class="emoji">🫶</div><h3>Лёгкость в общении</h3><p>Здорово, когда можно просто общаться, шутить и не усложнять.</p></div>
+</div>
+<button class="reveal" id="reveal">Посмотреть сюрприз</button>
+<div class="hidden-note" id="secret">А вот и сюрприз: я хочу пригласить тебя провести время вместе и лично передать тебе подарок. Давай выберем удобный день!</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="section-head"><div class="eyebrow">Планы</div><h2>Выберем день для встречи?</h2><p>Предлагаю увидеться в выходные. Заодно смогу вручить тебе подарок.</p></div>
+<div class="planner">
+<label>Выбери удобную дату (доступны только выходные):</label>
+
+<div class="calendar-box">
+  <div class="cal-header">
+    <div class="cal-title" id="calTitle"></div>
+    <div class="cal-nav">
+      <button type="button" id="prevMonth" aria-label="Предыдущий месяц">‹</button>
+      <button type="button" id="nextMonth" aria-label="Следующий месяц">›</button>
+    </div>
+  </div>
+  <div class="cal-weekdays">
+    <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span>
+    <span class="wknd">Сб</span><span class="wknd">Вс</span>
+  </div>
+  <div class="cal-days" id="calDays"></div>
+  <div class="selected-date-info" id="selectedDateInfo">Нажми на свободную субботу или воскресенье</div>
+</div>
+
+<label for="time">В какое время тебе было бы комфортнее?</label>
+<select id="time"><option value="">Выбери удобное время</option><option>Утром (10:00–12:00)</option><option>Днём (12:00–15:00)</option><option>После обеда (15:00–18:00)</option><option>Вечером (18:00–20:00)</option><option>Другое время — договоримся</option></select>
+<div class="outfit"><b>Небольшая подсказка по одежде</b><br>Выбирай то, в чём тебе комфортно и свободно двигаться: удобные брюки или джинсы, футболка/свитшот и любимые кроссовки. Если будет прохладно — захвати лёгкую кофту. Выбирай то, в чём тебе будет комфортно.</div>
+<p class="hint">Это пока просто предварительный выбор. Точное время и детали потом согласуем.</p>
+<button class="send" id="choose">Выбрать этот вариант</button>
+<div class="result" id="result"></div>
+</div>
+</div>
+</section>
+<footer>Сделано специально для Златы</footer>
+<script>
+// Скрываем пустые теги img, если src ещё не заполнен в коде
+document.querySelectorAll('.photo img').forEach(img => {
+  if (!img.getAttribute('src')) {
+    img.style.display = 'none';
+  }
+});
+
+// Секретная записка
+document.getElementById('reveal').addEventListener('click',()=>{
+  const box=document.getElementById('secret');
+  box.style.display='block';
+  document.getElementById('reveal').textContent='✦';
+});
+
+// Логика календаря (только выходные)
+const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const monthNamesGen = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const weekDayNames = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+let viewYear = today.getFullYear();
+let viewMonth = today.getMonth();
+let selectedDateObj = null;
+let selectedDateLabel = '';
+
+const calTitle = document.getElementById('calTitle');
+const calDays = document.getElementById('calDays');
+const selectedDateInfo = document.getElementById('selectedDateInfo');
+
+function renderCalendar() {
+  calTitle.textContent = `${monthNames[viewMonth]} ${viewYear}`;
+  calDays.innerHTML = '';
+
+  const firstDay = new Date(viewYear, viewMonth, 1);
+  // Преобразуем день недели так, чтобы Пн = 0, ..., Вс = 6
+  let startOffset = firstDay.getDay() - 1;
+  if (startOffset < 0) startOffset = 6;
+
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+  for (let i = 0; i < startOffset; i++) {
+    const empty = document.createElement('div');
+    empty.className = 'cal-day empty';
+    calDays.appendChild(empty);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const current = new Date(viewYear, viewMonth, d);
+    const dayOfWeek = current.getDay(); // 0 = Вс, 6 = Сб
+    const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
+    const isPast = current < today;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = d;
+
+    if (isWeekend && !isPast) {
+      btn.className = 'cal-day weekend';
+      if (selectedDateObj && current.getTime() === selectedDateObj.getTime()) {
+        btn.classList.add('selected');
+      }
+      btn.addEventListener('click', () => {
+        selectedDateObj = current;
+        const wName = weekDayNames[dayOfWeek];
+        selectedDateLabel = `${d} ${monthNamesGen[viewMonth]} (${wName})`;
+        selectedDateInfo.textContent = `Выбрано: ${selectedDateLabel}`;
+        renderCalendar();
+      });
+    } else {
+      btn.className = 'cal-day disabled';
+      btn.disabled = true;
+    }
+
+    calDays.appendChild(btn);
+  }
+}
+
+document.getElementById('prevMonth').addEventListener('click', () => {
+  viewMonth--;
+  if (viewMonth < 0) {
+    viewMonth = 11;
+    viewYear--;
+  }
+  renderCalendar();
+});
+
+document.getElementById('nextMonth').addEventListener('click', () => {
+  viewMonth++;
+  if (viewMonth > 11) {
+    viewMonth = 0;
+    viewYear++;
+  }
+  renderCalendar();
+});
+
+renderCalendar();
+
+// Кнопка подтверждения выбора
+document.getElementById('choose').addEventListener('click',()=>{
+  const time=document.getElementById('time').value, result=document.getElementById('result');
+  if(!selectedDateLabel || !time){
+    result.style.display='block';
+    result.style.background='#fff6ed';
+    result.style.color='#956c4d';
+    result.textContent='Выбери, пожалуйста, выходной день в календаре и время — так будет проще договориться ✦';
+    return;
+  }
+  const msg='Мне удобнее встретиться: '+selectedDateLabel+', '+time.toLowerCase()+'. Давай договоримся? ✦';
+  result.style.display='block';
+  result.style.background='#f6fff7';
+  result.style.color='#55785e';
+  result.innerHTML='Твой вариант: <b>'+selectedDateLabel+'</b>, <b>'+time+'</b>.<br>Можешь отправить мне этот выбор или просто показать экран. ✦';
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg).then(()=>{
+      result.innerHTML+=' <br><small>Текст выбора скопирован — осталось отправить его.</small>';
+    }).catch(()=>{});
+  }
+});
+
+// Анимация звёздочек
+function makeHeart(){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent=['✦','✦','✧'][Math.floor(Math.random()*3)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(12+Math.random()*15)+'px';
+  h.style.animationDuration=(7+Math.random()*5)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),12500);
+}
+setInterval(makeHeart,2600);
+</script>
+</body>
+</html>
